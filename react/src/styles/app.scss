@@ -1,0 +1,107 @@
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-10%, 0, 0);
+  }
+  100% {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+
+@keyframes img-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+html.dark .glass {
+  background: rgba(10, 20, 34, 0.55);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.hero-sky {
+  background: radial-gradient(1200px 700px at 30% 20%, rgba(255, 255, 255, 0.65), transparent 55%),
+    linear-gradient(180deg, rgba(132, 218, 255, 0.9) 0%, rgba(223, 245, 255, 0.95) 35%, rgba(255, 245, 239, 1) 100%);
+}
+
+html.dark .hero-sky {
+  background: radial-gradient(1200px 700px at 30% 20%, rgba(132, 218, 255, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(16, 90, 144, 0.7) 0%, rgba(10, 20, 34, 0.95) 60%, rgba(6, 12, 22, 1) 100%);
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  top: var(--top, 12%);
+  left: -20%;
+  width: var(--w, 260px);
+  height: calc(var(--w, 260px) * 0.44);
+  opacity: var(--o, 0.35);
+  filter: blur(0.2px);
+  background: radial-gradient(circle at 28% 55%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(circle at 54% 40%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at 78% 58%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%);
+  animation: cloud-drift var(--d, 55s) linear infinite;
+  border-radius: 999px;
+}
+
+html.dark .cloud {
+  opacity: calc(var(--o, 0.35) * 0.65);
+  background: radial-gradient(circle at 28% 55%, rgba(226, 232, 240, 0.25), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(circle at 54% 40%, rgba(226, 232, 240, 0.22), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at 78% 58%, rgba(226, 232, 240, 0.22), rgba(255, 255, 255, 0) 60%);
+}
+
+.product-card-media-float {
+  animation: img-float 6.8s ease-in-out infinite;
+}
+
+.modern-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.55) transparent;
+}
+
+.modern-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.45);
+  border-radius: 999px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.7);
+}
+
+html.dark .modern-scrollbar {
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+html.dark .modern-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+}
+
+html.dark .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.6);
+}
